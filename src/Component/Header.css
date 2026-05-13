@@ -1,0 +1,172 @@
+.header {
+  width: 100%;
+  border-bottom: 1px solid #e3e8f2;
+  background: #ffffff;
+}
+
+.header-main {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 12px;
+  width: min(1440px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-logo {
+  flex: 0 0 auto;
+  color: #172033;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.header-logo:hover {
+  color: #172033;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 100%;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 12px;
+  min-width: 0;
+}
+
+.header-auth,
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.header-user {
+  max-width: 320px;
+}
+
+.header-user__name {
+  min-width: 0;
+  overflow: hidden;
+  color: #172033;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+
+.header-user__meta {
+  min-width: 0;
+  overflow: hidden;
+  color: #667085;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+}
+
+.header-env {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #475467;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  padding: 5px 8px;
+}
+
+.header-env span {
+  color: #667085;
+  font-weight: 700;
+}
+
+.header-env strong {
+  color: #172033;
+  font-weight: 800;
+}
+
+.header-env code {
+  min-width: 0;
+  overflow: hidden;
+  color: #1d4ed8;
+  font-family: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-menu {
+  border-radius: 8px;
+  color: #475467;
+  padding: 8px 12px;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.header-menu:hover,
+.header-menu.active {
+  background: #eef4ff;
+  color: #1d4ed8;
+}
+
+.footer {
+  width: 100%;
+  border-top: 1px solid #e3e8f2;
+  background: #ffffff;
+}
+
+.footer__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  color: #667085;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .header-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-right {
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .header-user {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .header-env {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-right {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
