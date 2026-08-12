@@ -87,11 +87,6 @@ export default function Signup() {
       setError("주소 검색 버튼으로 주소를 입력해 주세요.");
       return;
     }
-    if (!turnstileToken) {
-      setError("자동 가입 방지 확인을 완료해 주세요.");
-      return;
-    }
-
     setIsSubmitting(true);
     try {
       await registerUser({
@@ -268,7 +263,7 @@ export default function Signup() {
           <button
             className="auth-button"
             type="submit"
-            disabled={isSubmitting || !turnstileToken}
+            disabled={isSubmitting}
           >
             {isSubmitting ? "가입 처리 중..." : "회원가입"}
           </button>

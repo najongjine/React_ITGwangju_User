@@ -6,8 +6,9 @@ D:\Hono\Hono_ITGwangju
 D:\React\React_ITGwangju_User
 - React vite typescript 일반 사용자 페이지
 
-
-마이페이지에 비밀번호 변경도 필요해.
+cloudflare trustile
+이거 뭐 오류나거나 그러면 회원가입 막아버리냐?
+아니면 에러나건 말건 장애가 생기건 그냥 회원가입 진행하냐?
 
 * 디자인은 반응형으로 해야함. px 때려박고 화면크기나 기종이 달라지면 어디선 보이고 어디선 안보이고 이러면 안됨.
 
