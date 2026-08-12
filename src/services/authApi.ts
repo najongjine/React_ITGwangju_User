@@ -15,11 +15,43 @@ export type AuthUser = {
   realName?: string | null;
   username?: string | null;
   phone?: string | null;
+  zipcode?: string | null;
+  roadAddress?: string | null;
+  detailAddress?: string | null;
   role?: string | null;
   status?: string | null;
   lastLoginAt?: string | null;
   createdAt?: string | null;
   updatedAt?: string | null;
+};
+
+export type MyEnrollment = {
+  id: number;
+  status: "pending" | "approved" | "rejected" | string;
+  appliedAt?: string | null;
+  course: { id: number; courseName: string };
+  session: {
+    id: number;
+    sessionName?: string | null;
+    sessionNo?: number | null;
+    startDate?: string | null;
+    endDate?: string | null;
+    classStartTime?: string | null;
+    classEndTime?: string | null;
+  };
+};
+
+export type UpdateProfilePayload = {
+  realName: string;
+  phone: string;
+  zipcode: string;
+  roadAddress: string;
+  detailAddress: string;
+};
+
+export type ChangePasswordPayload = {
+  currentPassword: string;
+  newPassword: string;
 };
 
 export type AuthSession = {
@@ -35,6 +67,10 @@ export type RegisterPayload = {
   username: string;
   password: string;
   phone: string;
+  zipcode: string;
+  roadAddress: string;
+  detailAddress: string;
+  turnstileToken: string;
 };
 
 export type LoginPayload = {
@@ -128,6 +164,10 @@ export async function registerUser(payload: RegisterPayload) {
       username: payload.username,
       password: payload.password,
       phone: payload.phone,
+      zipcode: payload.zipcode,
+      road_address: payload.roadAddress,
+      detail_address: payload.detailAddress,
+      turnstile_token: payload.turnstileToken,
     }),
   });
 }
@@ -151,6 +191,52 @@ export async function getCurrentUser(token: string | null) {
     headers: {
       Authorization: `Bearer ${token}`,
     },
+  });
+}
+
+export async function getMyEnrollments(token: string | null) {
+  if (!token) {
+    throw new Error("로그인이 필요합니다.");
+  }
+
+  return requestJson<MyEnrollment[]>(joinUrl(AUTH_API_BASE, "/me/enrollments"), {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export async function updateMyProfile(
+  token: string | null,
+  payload: UpdateProfilePayload
+) {
+  if (!token) {
+    throw new Error("로그인이 필요합니다.");
+  }
+
+  return requestJson<AuthUser>(joinUrl(AUTH_API_BASE, "/me"), {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function changeMyPassword(
+  token: string | null,
+  payload: ChangePasswordPayload
+) {
+  if (!token) {
+    throw new Error("로그인이 필요합니다.");
+  }
+
+  return requestJson<null>(joinUrl(AUTH_API_BASE, "/me/password"), {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
   });
 }
 

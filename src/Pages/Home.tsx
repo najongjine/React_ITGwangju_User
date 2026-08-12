@@ -1,67 +1,24 @@
-import React from "react";
-import {
-  Badge,
-  Button,
-  Card,
-  DataTable,
-  EmptyState,
-  Grid,
-  Page,
-  Section,
-  StatCard,
-  TextInput,
-} from "../components/common";
+import { Link } from "react-router-dom";
+import "./Home.css";
 
-type Member = {
-  id: number;
-  name: string;
-  email: string;
-  role: string;
-  status: "active" | "pending" | "blocked";
-};
-
-const members: Member[] = [
-  {
-    id: 1,
-    name: "김관리",
-    email: "admin@example.com",
-    role: "관리자",
-    status: "active",
-  },
-  {
-    id: 2,
-    name: "박운영",
-    email: "manager@example.com",
-    role: "운영자",
-    status: "pending",
-  },
-  {
-    id: 3,
-    name: "이사용",
-    email: "user@example.com",
-    role: "사용자",
-    status: "blocked",
-  },
-];
-
-const statusText = {
-  active: "활성",
-  pending: "대기",
-  blocked: "차단",
-};
-
-const statusColor = {
-  active: "green",
-  pending: "blue",
-  blocked: "red",
-} as const;
-
-const Home: React.FC = () => {
+export default function Home() {
   return (
-    <div>
-      <div>Home</div>
-    </div>
+    <section className="home">
+      <div className="home__content">
+        <span className="home__eyebrow">국비지원 IT 교육</span>
+        <h1>배움이 새로운 기회가 되는 곳</h1>
+        <p>광주 IT 교육센터 홈페이지입니다. 교육 과정과 모집 소식은 곧 이곳에서 만나보실 수 있습니다.</p>
+        <div className="home__actions">
+          <Link to="/signup" className="home__primary">회원가입</Link>
+          <Link to="/login" className="home__secondary">로그인</Link>
+        </div>
+      </div>
+      <div className="home__visual" aria-hidden="true">
+        <div className="home__visual-card">
+          <span>GROW WITH IT</span>
+          <strong>내일을 준비하는<br />가장 확실한 시작</strong>
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default Home;
+}

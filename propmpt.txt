@@ -1,0 +1,13 @@
+국비학원 페이지.
+
+D:\Hono\Hono_ITGwangju
+- Nodejs Hono typescript 서버 프로젝트
+
+D:\React\React_ITGwangju_User
+- React vite typescript 일반 사용자 페이지
+
+
+마이페이지에 비밀번호 변경도 필요해.
+
+* 디자인은 반응형으로 해야함. px 때려박고 화면크기나 기종이 달라지면 어디선 보이고 어디선 안보이고 이러면 안됨.
+

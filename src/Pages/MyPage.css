@@ -1,0 +1,215 @@
+.mypage {
+  width: min(73.75rem, calc(100% - clamp(1.5rem, 6vw, 4rem)));
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 8vw, 5rem);
+}
+
+.mypage__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.mypage__eyebrow {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #175cd3;
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.mypage__heading h1 {
+  margin: 0;
+  color: #101828;
+  font-size: clamp(1.75rem, 5vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.mypage__heading p {
+  margin: 0.65rem 0 0;
+  color: #667085;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+}
+
+.mypage__summary {
+  display: flex;
+  min-width: clamp(8.5rem, 18vw, 10.5rem);
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #c7d7fe;
+  border-radius: 1rem;
+  background: #eff4ff;
+  padding: 0.9rem 1.1rem;
+  color: #1849a9;
+}
+
+.mypage__summary span { font-size: 0.88rem; font-weight: 750; }
+.mypage__summary strong { font-size: 1.75rem; line-height: 1; }
+.mypage__summary small { margin-left: 0.15rem; font-size: 0.78rem; }
+
+.mypage__layout {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.15fr) minmax(19rem, 0.85fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 1.5rem);
+}
+
+.mypage-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e4e7ec;
+  border-radius: clamp(1rem, 3vw, 1.25rem);
+  background: #fff;
+  box-shadow: 0 0.7rem 2rem rgba(16, 24, 40, 0.05);
+}
+
+.mypage-sidebar {
+  display: grid;
+  min-width: 0;
+  gap: clamp(1rem, 3vw, 1.5rem);
+}
+
+.mypage-card__heading {
+  padding: clamp(1.15rem, 4vw, 1.6rem);
+  border-bottom: 1px solid #eaecf0;
+}
+
+.mypage-card__heading h2 {
+  margin: 0;
+  color: #101828;
+  font-size: clamp(1.2rem, 3vw, 1.4rem);
+  letter-spacing: -0.025em;
+}
+
+.mypage-card__heading p {
+  margin: 0.35rem 0 0;
+  color: #667085;
+  font-size: 0.9rem;
+}
+
+.password-disclosure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.password-disclosure::-webkit-details-marker { display: none; }
+.password-disclosure > span:first-child { display: grid; min-width: 0; gap: 0.35rem; }
+.password-disclosure strong { color: #101828; font-size: clamp(1.2rem, 3vw, 1.4rem); letter-spacing: -0.025em; }
+.password-disclosure small { color: #667085; font-size: 0.9rem; }
+
+.password-disclosure__icon {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: 0 0 auto;
+  border-right: 0.13rem solid #667085;
+  border-bottom: 0.13rem solid #667085;
+  transform: rotate(45deg) translateY(-0.15rem);
+  transition: transform 160ms ease;
+}
+
+.mypage-card--password[open] .password-disclosure { border-bottom: 1px solid #eaecf0; }
+.mypage-card--password[open] .password-disclosure__icon { transform: rotate(225deg) translate(-0.1rem, -0.1rem); }
+
+.enrollment-list { display: grid; }
+
+.enrollment-item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 3vw, 1.5rem);
+  padding: clamp(1.1rem, 4vw, 1.5rem);
+}
+
+.enrollment-item + .enrollment-item { border-top: 1px solid #eaecf0; }
+.enrollment-item__main { min-width: 0; }
+.enrollment-item__main h3 { margin: 0.65rem 0 0.2rem; color: #101828; font-size: 1.05rem; line-height: 1.45; }
+.enrollment-item__main p { margin: 0; color: #667085; font-size: 0.88rem; }
+
+.enrollment-status {
+  display: inline-flex;
+  border-radius: 99rem;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.enrollment-status--pending { background: #fffaeb; color: #b54708; }
+.enrollment-status--approved { background: #ecfdf3; color: #067647; }
+.enrollment-status--rejected { background: #f2f4f7; color: #475467; }
+
+.enrollment-item__details { display: grid; align-content: center; gap: 0.65rem; margin: 0; }
+.enrollment-item__details div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.65rem; }
+.enrollment-item__details dt { color: #667085; font-size: 0.82rem; }
+.enrollment-item__details dd { margin: 0; color: #344054; font-size: 0.86rem; font-weight: 650; }
+
+.mypage-empty { display: grid; min-height: 15rem; place-content: center; gap: 0.45rem; padding: 2rem; color: #667085; text-align: center; }
+.mypage-empty strong { color: #344054; font-size: 1rem; }
+.mypage-empty span { max-width: 24rem; font-size: 0.88rem; }
+.mypage-empty--error { color: #b42318; }
+
+.profile-form { display: grid; gap: 0.9rem; padding: clamp(1.15rem, 4vw, 1.6rem); }
+.profile-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.profile-field { display: grid; min-width: 0; gap: 0.4rem; }
+.profile-field label { color: #344054; font-size: 0.86rem; font-weight: 750; }
+.profile-field > span { color: #667085; font-size: 0.76rem; }
+
+.profile-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 0.6rem;
+  background: #fff;
+  padding: 0.65rem 0.75rem;
+  color: #101828;
+  font: inherit;
+}
+
+.profile-field input[readonly] { background: #f9fafb; color: #667085; }
+.profile-address { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.55rem; }
+
+.profile-address button,
+.profile-submit {
+  min-height: 2.85rem;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.profile-address button { background: #344054; color: #fff; white-space: nowrap; }
+.profile-submit { width: 100%; margin-top: 0.15rem; background: #175cd3; color: #fff; }
+.profile-address button:disabled, .profile-submit:disabled { cursor: wait; opacity: 0.65; }
+.profile-message { margin: 0; border-radius: 0.55rem; background: #eff4ff; padding: 0.7rem; color: #1849a9; font-size: 0.85rem; font-weight: 700; }
+.profile-message--error { background: #fef3f2; color: #b42318; }
+
+.mypage-state { display: grid; min-height: 50vh; place-items: center; color: #667085; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+@media (max-width: 54rem) {
+  .mypage__layout { grid-template-columns: 1fr; }
+  .mypage-sidebar { order: -1; }
+}
+
+@media (max-width: 40rem) {
+  .mypage__heading { align-items: stretch; flex-direction: column; }
+  .mypage__summary { width: 100%; }
+  .enrollment-item { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 28rem) {
+  .profile-form__row, .profile-address { grid-template-columns: 1fr; }
+  .profile-address button { width: 100%; }
+  .enrollment-item__details div { grid-template-columns: 1fr; gap: 0.15rem; }
+}

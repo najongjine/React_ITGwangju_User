@@ -104,7 +104,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const storedToken = getStoredAuthToken();
 
     if (storedToken) {
-      void checkToken();
+      const timer = window.setTimeout(() => void checkToken(), 0);
+      return () => window.clearTimeout(timer);
     }
   }, [checkToken]);
 
